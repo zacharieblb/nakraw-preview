@@ -10,27 +10,37 @@
   <link rel="icon" href="static/icons/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="static/css/app.css">
 </head>
-<body><div style="background:#0f766e;color:#fff;padding:8px 12px;font-size:14px;text-align:center">نسخة معاينة — بيانات تجريبية فقط، لا حسابات حقيقية<div style="margin-top:6px;font-size:14px"><a style="color:#fff;margin:0 8px" href="index.html">الرئيسية</a><a style="color:#fff;margin:0 8px" href="programme.html">بنية البرنامج</a><a style="color:#fff;margin:0 8px" href="login.html">الدخول</a></div></div>
+<body>
+  
+    <div class="preview-banner">نسخة معاينة — بيانات تجريبية فقط، لا حسابات حقيقية</div>
+  
   <header class="topbar">
-    <a class="brand" href="/">نقراو</a>
-    <nav>
+    <a class="brand" href="index-ar.html">نقراو</a>
+    <nav class="primary-nav">
+      <a href="programme-ar.html">بنية البرنامج</a>
       
-        <a href="/accounts/login/">الدخول</a>
+        <a href="login-ar.html">الدخول</a>
       
     </nav>
+    <div class="language-control" role="group" aria-label="اللغة">
+      
+        
+          <a href="login-ar.html" lang="ar" hreflang="ar" dir="auto" aria-current="true">العربية</a>
+        
+          <a href="login-fr.html" lang="fr" hreflang="fr" dir="auto">Français</a>
+        
+          <a href="login-en.html" lang="en" hreflang="en" dir="auto">English</a>
+        
+      
+    </div>
   </header>
   <main>
     
 <section class="card narrow">
   <h1>الدخول</h1>
   
-  <form method="post" action="/accounts/login/">
-    <input type="hidden" name="csrfmiddlewaretoken" value="AlDlpQ4zhPSHFxq3ikNK7cJQ7UmoFUkF7kJ4DPH0hwinsjEOrPTwO2pXgYxSVGk5">
-    <label>اسم المستعمل <input type="text" name="username" autofocus autocapitalize="none" autocomplete="username" maxlength="150" required id="id_username"></label>
-    <label>كلمة السر <input type="password" name="password" autocomplete="current-password" required id="id_password"></label>
-    <input type="hidden" name="next" value="">
-    <button type="submit">دخول</button>
-  </form>
+    <p class="note">الدخول غير متاح في نسخة المعاينة.</p>
+  
 </section>
 
   </main>
@@ -40,7 +50,9 @@
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
-        navigator.serviceWorker.register('/static/sw.js');
+        
+        navigator.serviceWorker.register('sw.js', {scope: './'}).catch(function () {});
+        
       });
     }
   </script>

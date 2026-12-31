@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nakraw — Home</title>
+  <meta name="description" content="Nakraw — educational platform for physics, technology and process engineering, middle and high school">
+  <link rel="manifest" href="static/manifest.webmanifest">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="icon" href="static/icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="static/css/app.css">
+</head>
+<body>
+  
+    <div class="preview-banner">Preview — synthetic data only, no real accounts</div>
+  
+  <header class="topbar">
+    <a class="brand" href="index-en.html">Nakraw</a>
+    <nav class="primary-nav">
+      <a href="programme-en.html">Curriculum</a>
+      
+        <a href="login-en.html">Sign in</a>
+      
+    </nav>
+    <div class="language-control" role="group" aria-label="Language">
+      
+        
+          <a href="index-ar.html" lang="ar" hreflang="ar" dir="auto">العربية</a>
+        
+          <a href="index-fr.html" lang="fr" hreflang="fr" dir="auto">Français</a>
+        
+          <a href="index-en.html" lang="en" hreflang="en" dir="auto" aria-current="true">English</a>
+        
+      
+    </div>
+  </header>
+  <main>
+    
+
+<section class="hero">
+  <h1>Nakraw</h1>
+  <p>An Algerian educational platform where students learn and teachers manage their classes.</p>
+</section>
+<section class="grid">
+  <div class="card">
+    <h2>Subjects</h2>
+    <ul>
+      
+        <li><span lang="en" dir="auto">Physics and technology</span>
+</li>
+      
+        <li><span lang="en" dir="auto">Process engineering</span>
+</li>
+      
+        <li><span lang="en" dir="auto">Physics</span>
+</li>
+      
+    </ul>
+  </div>
+  <div class="card">
+    <h2>Grade levels</h2>
+    <ul>
+      <li><span lang="en" dir="auto">Middle school — Year 1 (1AM)</span>
+ — <span lang="en" dir="auto">Middle school</span>
+</li><li><span lang="en" dir="auto">Middle school — Year 2 (2AM)</span>
+ — <span lang="en" dir="auto">Middle school</span>
+</li><li><span lang="en" dir="auto">Middle school — Year 3 (3AM)</span>
+ — <span lang="en" dir="auto">Middle school</span>
+</li><li><span lang="en" dir="auto">Middle school — Year 4 (4AM)</span>
+ — <span lang="en" dir="auto">Middle school</span>
+</li><li><span lang="en" dir="auto">High school — Year 1 (1AS)</span>
+ — <span lang="en" dir="auto">High school</span>
+</li><li><span lang="en" dir="auto">High school — Year 2 (2AS)</span>
+ — <span lang="en" dir="auto">High school</span>
+</li><li><span lang="en" dir="auto">High school — Year 3 (3AS)</span>
+ — <span lang="en" dir="auto">High school</span>
+</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>Available subjects</h2>
+    <ul>
+      <li><span lang="en" dir="auto">Physics and technology</span>
+ — <span lang="en" dir="auto">Middle school — Year 1 (1AM)</span>
+</li><li><span lang="en" dir="auto">Physics and technology</span>
+ — <span lang="en" dir="auto">Middle school — Year 2 (2AM)</span>
+</li><li><span lang="en" dir="auto">Physics and technology</span>
+ — <span lang="en" dir="auto">Middle school — Year 3 (3AM)</span>
+</li><li><span lang="en" dir="auto">Physics and technology</span>
+ — <span lang="en" dir="auto">Middle school — Year 4 (4AM)</span>
+</li><li><span lang="en" dir="auto">Physics</span>
+ — <span lang="en" dir="auto">High school — Year 1 (1AS)</span>
+</li><li><span lang="en" dir="auto">Process engineering</span>
+ — <span lang="en" dir="auto">High school — Year 1 (1AS)</span>
+</li><li><span lang="en" dir="auto">Process engineering</span>
+ — <span lang="en" dir="auto">High school — Year 2 (2AS)</span>
+</li><li><span lang="en" dir="auto">Physics</span>
+ — <span lang="en" dir="auto">High school — Year 2 (2AS)</span>
+</li><li><span lang="en" dir="auto">Physics</span>
+ — <span lang="en" dir="auto">High school — Year 3 (3AS)</span>
+</li><li><span lang="en" dir="auto">Process engineering</span>
+ — <span lang="en" dir="auto">High school — Year 3 (3AS)</span>
+</li>
+    </ul>
+  </div>
+</section>
+<section class="note">
+  <p>This P0 release is the technical foundation only: one-command deployment, encrypted backups and tested restoration. It does not yet offer usable lessons or assessments.</p>
+</section>
+
+  </main>
+  <footer class="foot">
+    <p>Nakraw — P0 foundation release. Learning content will arrive in later phases.</p>
+  </footer>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        
+        navigator.serviceWorker.register('sw.js', {scope: './'}).catch(function () {});
+        
+      });
+    }
+  </script>
+</body>
+</html>

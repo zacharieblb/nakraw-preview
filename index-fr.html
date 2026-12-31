@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nakraw — Accueil</title>
+  <meta name="description" content="Nakraw — plateforme éducative de physique, technologie et génie des procédés, collège et lycée">
+  <link rel="manifest" href="static/manifest.webmanifest">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="icon" href="static/icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="static/css/app.css">
+</head>
+<body>
+  
+    <div class="preview-banner">Aperçu — données fictives uniquement, aucun compte réel</div>
+  
+  <header class="topbar">
+    <a class="brand" href="index-fr.html">Nakraw</a>
+    <nav class="primary-nav">
+      <a href="programme-fr.html">Programme</a>
+      
+        <a href="login-fr.html">Connexion</a>
+      
+    </nav>
+    <div class="language-control" role="group" aria-label="Langue">
+      
+        
+          <a href="index-ar.html" lang="ar" hreflang="ar" dir="auto">العربية</a>
+        
+          <a href="index-fr.html" lang="fr" hreflang="fr" dir="auto" aria-current="true">Français</a>
+        
+          <a href="index-en.html" lang="en" hreflang="en" dir="auto">English</a>
+        
+      
+    </div>
+  </header>
+  <main>
+    
+
+<section class="hero">
+  <h1>Nakraw</h1>
+  <p>Une plateforme éducative algérienne où les élèves apprennent et les enseignants gèrent leurs classes.</p>
+</section>
+<section class="grid">
+  <div class="card">
+    <h2>Matières</h2>
+    <ul>
+      
+        <li><span lang="fr" dir="auto">Physique et technologie</span>
+</li>
+      
+        <li><span lang="fr" dir="auto">Génie des procédés</span>
+</li>
+      
+        <li><span lang="fr" dir="auto">Physique</span>
+</li>
+      
+    </ul>
+  </div>
+  <div class="card">
+    <h2>Niveaux</h2>
+    <ul>
+      <li><span lang="fr" dir="auto">1re année moyenne (1AM)</span>
+ — <span lang="fr" dir="auto">Collège</span>
+</li><li><span lang="fr" dir="auto">2e année moyenne (2AM)</span>
+ — <span lang="fr" dir="auto">Collège</span>
+</li><li><span lang="fr" dir="auto">3e année moyenne (3AM)</span>
+ — <span lang="fr" dir="auto">Collège</span>
+</li><li><span lang="fr" dir="auto">4e année moyenne (4AM)</span>
+ — <span lang="fr" dir="auto">Collège</span>
+</li><li><span lang="fr" dir="auto">1re année secondaire (1AS)</span>
+ — <span lang="fr" dir="auto">Lycée</span>
+</li><li><span lang="fr" dir="auto">2e année secondaire (2AS)</span>
+ — <span lang="fr" dir="auto">Lycée</span>
+</li><li><span lang="fr" dir="auto">3e année secondaire (3AS)</span>
+ — <span lang="fr" dir="auto">Lycée</span>
+</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>Matières disponibles</h2>
+    <ul>
+      <li><span lang="fr" dir="auto">Physique et technologie</span>
+ — <span lang="fr" dir="auto">1re année moyenne (1AM)</span>
+</li><li><span lang="fr" dir="auto">Physique et technologie</span>
+ — <span lang="fr" dir="auto">2e année moyenne (2AM)</span>
+</li><li><span lang="fr" dir="auto">Physique et technologie</span>
+ — <span lang="fr" dir="auto">3e année moyenne (3AM)</span>
+</li><li><span lang="fr" dir="auto">Physique et technologie</span>
+ — <span lang="fr" dir="auto">4e année moyenne (4AM)</span>
+</li><li><span lang="fr" dir="auto">Physique</span>
+ — <span lang="fr" dir="auto">1re année secondaire (1AS)</span>
+</li><li><span lang="fr" dir="auto">Génie des procédés</span>
+ — <span lang="fr" dir="auto">1re année secondaire (1AS)</span>
+</li><li><span lang="fr" dir="auto">Génie des procédés</span>
+ — <span lang="fr" dir="auto">2e année secondaire (2AS)</span>
+</li><li><span lang="fr" dir="auto">Physique</span>
+ — <span lang="fr" dir="auto">2e année secondaire (2AS)</span>
+</li><li><span lang="fr" dir="auto">Physique</span>
+ — <span lang="fr" dir="auto">3e année secondaire (3AS)</span>
+</li><li><span lang="fr" dir="auto">Génie des procédés</span>
+ — <span lang="fr" dir="auto">3e année secondaire (3AS)</span>
+</li>
+    </ul>
+  </div>
+</section>
+<section class="note">
+  <p>Cette version (P0) est uniquement la base technique : déploiement en une commande, sauvegardes chiffrées et restauration testée. Elle ne contient pas encore de cours ni d’évaluations utilisables.</p>
+</section>
+
+  </main>
+  <footer class="foot">
+    <p>Nakraw — version de fondation P0. Le contenu pédagogique arrivera dans les prochaines phases.</p>
+  </footer>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        
+        navigator.serviceWorker.register('sw.js', {scope: './'}).catch(function () {});
+        
+      });
+    }
+  </script>
+</body>
+</html>

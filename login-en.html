@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in — Nakraw</title>
+  <meta name="description" content="Nakraw — educational platform for physics, technology and process engineering, middle and high school">
+  <link rel="manifest" href="static/manifest.webmanifest">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="icon" href="static/icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="static/css/app.css">
+</head>
+<body>
+  
+    <div class="preview-banner">Preview — synthetic data only, no real accounts</div>
+  
+  <header class="topbar">
+    <a class="brand" href="index-en.html">Nakraw</a>
+    <nav class="primary-nav">
+      <a href="programme-en.html">Curriculum</a>
+      
+        <a href="login-en.html">Sign in</a>
+      
+    </nav>
+    <div class="language-control" role="group" aria-label="Language">
+      
+        
+          <a href="login-ar.html" lang="ar" hreflang="ar" dir="auto">العربية</a>
+        
+          <a href="login-fr.html" lang="fr" hreflang="fr" dir="auto">Français</a>
+        
+          <a href="login-en.html" lang="en" hreflang="en" dir="auto" aria-current="true">English</a>
+        
+      
+    </div>
+  </header>
+  <main>
+    
+<section class="card narrow">
+  <h1>Sign in</h1>
+  
+    <p class="note">Sign-in is unavailable in the preview.</p>
+  
+</section>
+
+  </main>
+  <footer class="foot">
+    <p>Nakraw — P0 foundation release. Learning content will arrive in later phases.</p>
+  </footer>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        
+        navigator.serviceWorker.register('sw.js', {scope: './'}).catch(function () {});
+        
+      });
+    }
+  </script>
+</body>
+</html>

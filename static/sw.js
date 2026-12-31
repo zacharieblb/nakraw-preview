@@ -1,29 +1,32 @@
-/*
- * Nakraw PWA shell service worker (P0).
- * Caches only the static shell. Learning screens get their offline behaviour
- * in P1/P2 (EF-117); exam answers are never cached, they always go to the server.
- */
-const CACHE = "nakraw-shell-v1";
-const SHELL = ["./", "static/css/app.css", "static/icons/icon.svg", "static/manifest.webmanifest"];
+/* Cache only a public, exact URL allowlist. The live shell never caches
+ * HTML. The static preview build may add deterministic locale-specific
+ * HTML files: each exact URL has its own cache entry. No runtime cache writes. */
+const PREFIX = "nakraw-shell-" + self.registration.scope + "-";
+const CACHE = PREFIX + "v3";
+const SHELL = ["/static/css/app.css", "/static/icons/icon.svg", "/static/manifest.webmanifest"];
+const URLS = SHELL.map((path) => new URL(path, self.registration.scope).href);
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting()));
+  const requests = URLS.map((url) => new Request(url, {
+    credentials: "omit", redirect: "error", cache: "reload"
+  }));
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(requests)).then(() => self.skipWaiting()));
 });
-
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim())
+    caches.keys().then((keys) => Promise.all(
+      keys.filter((key) => key.startsWith(PREFIX) && key !== CACHE).map((key) => caches.delete(key))
+    )).then(() => self.clients.claim())
   );
 });
-
 self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
-  // Never cache attempts, answers or any POST.
-  if (event.request.method !== "GET" || url.pathname.startsWith("/api/") || url.pathname.startsWith("/admin/")) {
-    return;
-  }
-  event.respondWith(
-    caches.match(event.request).then((hit) => hit || fetch(event.request).catch(() => caches.match("./")))
-  );
+  const scope = new URL(self.registration.scope);
+  const relativePath = url.pathname.startsWith(scope.pathname)
+    ? url.pathname.slice(scope.pathname.length) : "";
+  if (event.request.method !== "GET" || url.origin !== scope.origin ||
+      url.pathname.startsWith("/api/") || url.pathname.startsWith("/admin/") ||
+      relativePath.startsWith("api/") || relativePath.startsWith("admin/")) return;
+  if (!URLS.includes(url.href)) return;
+  event.respondWith(fetch(event.request).catch(() => caches.open(CACHE).then((cache) => cache.match(event.request))));
 });

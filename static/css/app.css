@@ -44,3 +44,22 @@ button { background: var(--brand); color: #fff; border: 0; border-radius: 8px; p
 .offering .units { display: block; font-size: 0.8rem; color: var(--brand); }
 .units-list { margin: 0 0 0.6rem; padding-inline-start: 1.2rem; font-size: 0.92rem; }
 .card h3 { margin: 0.9rem 0 0.3rem; font-size: 0.98rem; color: #125e57; }
+
+/* Accessible language options, also usable with JavaScript disabled. */
+.topbar { flex-wrap: wrap; gap: 0.65rem 1rem; }
+.topbar a { margin-inline-start: 0; }
+.primary-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.85rem; }
+.language-control { flex: 1 0 100%; display: flex; justify-content: center; gap: 0.35rem; }
+.language-control form { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem; }
+.language-control a, .language-control button {
+  display: inline-flex; min-height: 44px; align-items: center; justify-content: center;
+  font: inherit; font-size: 0.9rem; padding: 0.35rem 0.65rem;
+  border: 1px solid #a7f3d0; border-radius: 8px; color: #fff; background: transparent;
+}
+.language-control [aria-current="true"] { background: #fff; color: #0f5e59; font-weight: 700; }
+.language-control :focus-visible, .primary-nav a:focus-visible { outline: 3px solid #fde68a; outline-offset: 3px; }
+.preview-banner { background: #115e59; color: #fff; text-align: center; padding: 0.5rem 1rem; font-size: 0.85rem; }
+html[dir="ltr"] body { font-family: "Segoe UI", Tahoma, sans-serif; }
+@media (min-width: 760px) { .language-control { flex: 0 0 auto; } }
+
+.translation-note { color: var(--muted); font-size: 0.78rem; }
