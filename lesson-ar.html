@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>حالات المادة — نقراو</title>
+  <meta name="description" content="نقراو — منصة تعليمية للفيزياء والتكنولوجيا وهندسة الطرائق، متوسط وثانوي">
+  <link rel="manifest" href="static/manifest.webmanifest">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="icon" href="static/icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="static/css/app.css">
+</head>
+<body>
+  
+    <div class="preview-banner">نسخة معاينة — بيانات تجريبية فقط، لا حسابات حقيقية</div>
+  
+  <header class="topbar">
+    <a class="brand" href="index-ar.html">نقراو</a>
+    <nav class="primary-nav">
+      <a href="programme-ar.html">بنية البرنامج</a>
+      
+        <a href="login-ar.html">الدخول</a>
+      
+    </nav>
+    <div class="language-control" role="group" aria-label="اللغة">
+      
+        
+          <a href="lesson-ar.html" lang="ar" hreflang="ar" dir="auto" aria-current="true">العربية</a>
+        
+          <a href="lesson-fr.html" lang="fr" hreflang="fr" dir="auto">Français</a>
+        
+          <a href="lesson-en.html" lang="en" hreflang="en" dir="auto">English</a>
+        
+      
+    </div>
+  </header>
+  <main>
+    
+<article class="lesson-reader">
+  <header class="lesson-heading">
+    <a class="lesson-back" href="programme-ar.html">‹ بنية البرنامج</a>
+    <p class="lesson-unit"><span lang="ar" dir="auto">المادة وتحولاتها</span>
+</p>
+    <h1><span lang="ar" dir="auto">حالات المادة</span>
+</h1>
+  </header>
+
+  
+    <section class="card lesson-gate">
+      <h2>تسجيل الدخول مطلوب</h2>
+      <p>سجّل الدخول لقراءة الدرس والإجابة عن التمارين.</p>
+      <a class="lesson-button" href="login-ar.html">الدخول</a>
+    </section>
+  
+</article>
+
+  </main>
+  <footer class="foot">
+    <p>نقراو — معاينة الدروس التفاعلية.</p>
+  </footer>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        
+        navigator.serviceWorker.register('sw.js', {scope: './'}).catch(function () {});
+        
+      });
+    }
+  </script>
+</body>
+</html>

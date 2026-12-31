@@ -2,7 +2,7 @@
  * HTML. The static preview build may add deterministic locale-specific
  * HTML files: each exact URL has its own cache entry. No runtime cache writes. */
 const PREFIX = "nakraw-shell-" + self.registration.scope + "-";
-const CACHE = PREFIX + "v3-984dbc835037feae";
+const CACHE = PREFIX + "v3-f8cbf24ac10c7152";
 const SHELL = ["./", "index-ar.html", "index-fr.html", "index-en.html", "index.html", "programme-ar.html", "programme-fr.html", "programme-en.html", "programme.html", "login-ar.html", "login-fr.html", "login-en.html", "login.html", "static/css/app.css", "static/icons/icon.svg", "static/manifest.webmanifest"];
 const URLS = SHELL.map((path) => new URL(path, self.registration.scope).href);
 

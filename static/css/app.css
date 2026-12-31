@@ -63,3 +63,35 @@ html[dir="ltr"] body { font-family: "Segoe UI", Tahoma, sans-serif; }
 @media (min-width: 760px) { .language-control { flex: 0 0 auto; } }
 
 .translation-note { color: var(--muted); font-size: 0.78rem; }
+
+/* P1 lesson reader: isolated, phone-first, with logical spacing. */
+.lesson-reader { max-width: 640px; margin-inline: auto; }
+.lesson-back { color: var(--brand); text-decoration: none; font-size: 0.9rem; }
+.lesson-heading h1 { font-size: clamp(1.5rem, 5vw, 2rem); line-height: 1.4; margin: 0.35rem 0 1rem; }
+.lesson-unit { margin: 0.5rem 0 0; color: var(--muted); font-size: 0.85rem; }
+.lesson-progress { display: flex; justify-content: space-between; color: var(--muted); font-weight: 600; font-size: 0.85rem; margin-block: 0.85rem 0.3rem; }
+.lesson-meter { display: block; width: 100%; height: 0.8rem; accent-color: var(--brand); margin-block-end: 1rem; }
+.lesson-block { margin-block-end: 0.8rem; font-size: 1.05rem; }
+.lesson-block p { margin: 0; }
+.lesson-block-example { border-inline-start: 4px solid var(--brand); }
+.lesson-block-note { border-inline-start: 4px solid #b45309; background: #fffbeb; }
+.lesson-nav { display: flex; justify-content: space-between; gap: 0.75rem; margin-block: 1rem; }
+.lesson-nav a:last-child { margin-inline-start: auto; }
+.lesson-button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 8px; padding: 0.5rem 1rem; background: var(--brand); color: #fff; text-decoration: none; font-weight: 600; }
+.lesson-button.secondary { background: #e2e8f0; color: var(--ink); }
+.practice-card { margin-block-start: 0.8rem; scroll-margin-block-start: 1rem; }
+.practice-form label { margin-block: 0.25rem; color: var(--muted); }
+.practice-form input:not([type="hidden"]) { font: inherit; min-height: 44px; }
+.practice-form button { min-height: 44px; width: 100%; margin-block-start: 0.75rem; font-weight: 600; }
+.practice-hint { color: var(--muted); font-size: 0.9rem; }
+.practice-result { padding: 0.75rem; border-radius: 8px; margin-block: 0.5rem 0.75rem; }
+.practice-result.correct { background: #ecfdf5; color: #065f46; }
+.practice-result.incorrect { background: #fffbeb; color: #92400e; }
+.practice-result p { margin-block-end: 0; }
+.lesson-reader :focus-visible { outline: 3px solid #0f766e; outline-offset: 3px; }
+.practice-choices { border: 0; margin: 0; padding: 0; }
+.practice-choices legend { color: var(--muted); padding: 0; margin-block-end: 0.5rem; }
+.practice-form .practice-choice { display: flex; align-items: center; gap: 0.6rem; padding: 0.65rem; border: 1px solid var(--line); border-radius: 8px; min-height: 44px; cursor: pointer; }
+.practice-form .practice-choice input[type="radio"] { width: 1.15rem; min-height: auto; height: 1.15rem; margin: 0; flex: none; accent-color: var(--brand); }
+.practice-choice:has(input:checked) { border-color: var(--brand); background: #f0fdfa; }
+.lesson-gate { margin-block: 1rem; }
