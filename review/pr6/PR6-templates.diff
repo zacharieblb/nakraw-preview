@@ -1,0 +1,268 @@
+diff --git a/templates/accounts/login.html b/templates/accounts/login.html
+index 0204ae8..52ae140 100644
+--- a/templates/accounts/login.html
++++ b/templates/accounts/login.html
+@@ -1,9 +1,9 @@
+ {% extends "base.html" %}
+ {% load i18n %}
+ {% block title %}{% translate "الدخول — نقراو" %}{% endblock %}
++{% block band_title %}<h1>{% translate "الدخول" %}</h1>{% endblock %}
+ {% block content %}
+ <section class="card narrow">
+-  <h1>{% translate "الدخول" %}</h1>
+   {% if request.static_preview %}
+     <p class="note">{% translate "الدخول غير متاح في نسخة المعاينة." %}</p>
+   {% else %}
+diff --git a/templates/base.html b/templates/base.html
+index 8d4caac..a63ee8d 100644
+--- a/templates/base.html
++++ b/templates/base.html
+@@ -6,7 +6,7 @@
+   <title>{% block title %}{% translate "نقراو" %}{% endblock %}</title>
+   <meta name="description" content="{% translate 'نقراو — منصة تعليمية للفيزياء والتكنولوجيا وهندسة الطرائق، متوسط وثانوي' %}">
+   <link rel="manifest" href="{% static 'manifest.webmanifest' %}">
+-  <meta name="theme-color" content="#0f766e">
++  <meta name="theme-color" content="#276b00">
+   <link rel="icon" href="{% static 'icons/icon.svg' %}" type="image/svg+xml">
+   <link rel="stylesheet" href="{% static 'css/app.css' %}">
+ </head>
+@@ -15,18 +15,19 @@
+     <div class="preview-banner">{% translate "نسخة معاينة — بيانات تجريبية فقط، لا حسابات حقيقية" %}</div>
+   {% endif %}
+   <header class="topbar">
+-    <a class="brand" href="{% if request.static_preview %}{{ request.preview_links.home }}{% else %}{% url 'core:home' %}{% endif %}">{% translate "نقراو" %}</a>
+-    <nav class="primary-nav">
+-      <a href="{% if request.static_preview %}{{ request.preview_links.programme }}{% else %}{% url 'preview-programme' %}{% endif %}">{% translate "بنية البرنامج" %}</a>
+-      {% if request.static_preview %}
+-        <a href="{{ request.preview_links.login }}">{% translate "الدخول" %}</a>
+-      {% elif user.is_authenticated %}
+-        <span class="who">{{ user.display_name }}</span>
+-        <a href="{% url 'admin:index' %}">{% translate "الإدارة" %}</a>
+-      {% else %}
+-        <a href="{% url 'accounts:login' %}">{% translate "الدخول" %}</a>
+-      {% endif %}
+-    </nav>
++    <svg class="orn" width="100%" height="100%" aria-hidden="true" preserveAspectRatio="none">
++      <defs>
++        <pattern id="nakraw-orn" width="44" height="44" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
++          <path d="M22 3l5.5 13.5L41 22l-13.5 5.5L22 41l-5.5-13.5L3 22l13.5-5.5z" fill="none" stroke="#ffffff" stroke-width="1"/>
++          <circle cx="22" cy="22" r="1.8" fill="#ffffff"/>
++        </pattern>
++      </defs>
++      <rect width="100%" height="100%" fill="url(#nakraw-orn)"/>
++    </svg>
++    <div class="band-inner">
++      <div class="brand-row">
++    <a class="brand" href="{% if request.static_preview %}{{ request.preview_links.home }}{% else %}{% url 'core:home' %}{% endif %}"><svg class="brand-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><circle class="mark-ring" cx="19" cy="19" r="18" stroke-width="2"/><circle cx="19" cy="19" r="12" fill="currentColor"/><path class="mark-glyph" d="M10 13h7v12h-7zm11 0h7v12h-7z"/><path d="M19 13v12" stroke="currentColor" stroke-width="2"/></svg>{% translate "نقراو" %}</a>
++
+     <div class="language-control" role="group" aria-label="{% translate 'اللغة' %}">
+       {% if request.static_preview %}
+         {% for language in request.preview_languages %}
+@@ -43,7 +44,27 @@
+         </form>
+       {% endif %}
+     </div>
++      </div>
++      <section class="hero band-intro {% block band_variant %}{% endblock %}">
++        <div class="band-title">
++          {% block band_title %}{% endblock %}
++          <div class="rule" aria-hidden="true"><i></i><span></span><i></i></div>
++        </div>
++        {% block band_context %}{% endblock %}
++      </section>
++    </div>
+   </header>
++    <nav class="primary-nav">
++      <a href="{% if request.static_preview %}{{ request.preview_links.programme }}{% else %}{% url 'preview-programme' %}{% endif %}">{% translate "بنية البرنامج" %}</a>
++      {% if request.static_preview %}
++        <a href="{{ request.preview_links.login }}">{% translate "الدخول" %}</a>
++      {% elif user.is_authenticated %}
++        <span class="who">{{ user.display_name }}</span>
++        <a href="{% url 'admin:index' %}">{% translate "الإدارة" %}</a>
++      {% else %}
++        <a href="{% url 'accounts:login' %}">{% translate "الدخول" %}</a>
++      {% endif %}
++    </nav>
+   <main>
+     {% block content %}{% endblock %}
+   </main>
+diff --git a/templates/core/home.html b/templates/core/home.html
+index aba96c6..489d728 100644
+--- a/templates/core/home.html
++++ b/templates/core/home.html
+@@ -1,31 +1,30 @@
+ {% extends "base.html" %}
+ {% load i18n %}
+ {% block title %}{% translate "نقراو — الصفحة الرئيسية" %}{% endblock %}
++{% block band_variant %}long-context{% endblock %}
++{% block band_title %}<h1>{% translate "نقراو" %}</h1>{% endblock %}
++{% block band_context %}<p>{% translate "منصة تعليمية جزائرية: التلميذ يتعلّم، والأستاذ يدير قسمه، على نواة واحدة." %}</p>{% endblock %}
+ {% block content %}
+ {% get_current_language as current_language %}
+-<section class="hero">
+-  <h1>{% translate "نقراو" %}</h1>
+-  <p>{% translate "منصة تعليمية جزائرية: التلميذ يتعلّم، والأستاذ يدير قسمه، على نواة واحدة." %}</p>
+-</section>
+ <section class="grid">
+   <div class="card">
+     <h2>{% translate "المواد" %}</h2>
+-    <ul>
++    <ul class="home-list">
+       {% for subject in subjects %}
+         <li>{% include "curriculum/localized_text.html" with value=subject.localized_name only %}{% if current_language == "ar" and subject.name_fr %}<span class="fr" dir="ltr" lang="fr">{{ subject.name_fr }}</span>{% endif %}</li>
+-      {% empty %}<li>{% translate "لا توجد مواد بعد." %}</li>{% endfor %}
++      {% empty %}<li class="empty-state">{% translate "لا توجد مواد بعد." %}</li>{% endfor %}
+     </ul>
+   </div>
+   <div class="card">
+     <h2>{% translate "المستويات" %}</h2>
+-    <ul>
+-      {% for level in levels %}<li>{% include "curriculum/localized_text.html" with value=level.localized_name only %} — {% include "curriculum/localized_text.html" with value=level.cycle.localized_name only %}</li>{% empty %}<li>{% translate "لا توجد مستويات بعد." %}</li>{% endfor %}
++    <ul class="home-list">
++      {% for level in levels %}<li>{% include "curriculum/localized_text.html" with value=level.localized_name only %} — {% include "curriculum/localized_text.html" with value=level.cycle.localized_name only %}</li>{% empty %}<li class="empty-state">{% translate "لا توجد مستويات بعد." %}</li>{% endfor %}
+     </ul>
+   </div>
+   <div class="card">
+     <h2>{% translate "المواد المفتوحة" %}</h2>
+-    <ul>
+-      {% for offering in offerings %}<li>{% include "curriculum/localized_text.html" with value=offering.subject.localized_name only %} — {% include "curriculum/localized_text.html" with value=offering.level.localized_name only %}</li>{% empty %}<li>{% translate "لم يُفتح أي مستوى بعد." %}</li>{% endfor %}
++    <ul class="home-list">
++      {% for offering in offerings %}<li>{% include "curriculum/localized_text.html" with value=offering.subject.localized_name only %} — {% include "curriculum/localized_text.html" with value=offering.level.localized_name only %}</li>{% empty %}<li class="empty-state">{% translate "لم يُفتح أي مستوى بعد." %}</li>{% endfor %}
+     </ul>
+   </div>
+ </section>
+diff --git a/templates/curriculum/_exercise.html b/templates/curriculum/_exercise.html
+index 21673d5..3390a94 100644
+--- a/templates/curriculum/_exercise.html
++++ b/templates/curriculum/_exercise.html
+@@ -5,11 +5,11 @@ <h2>{% if card.kind == "mcq" %}{% trans "اختيار من متعدد" %}{% else
+   {% if card.result %}
+     {% if card.result.correct %}
+       <div class="practice-result correct" role="status">
+-        <strong>{% trans "إجابة صحيحة!" %}</strong>
++        <strong><svg class="result-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 4 4 10-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>{% trans "إجابة صحيحة!" %}</strong>
+       </div>
+     {% else %}
+       <div class="practice-result incorrect" role="status">
+-        <strong>{% trans "حاول مرة أخرى" %}</strong>
++        <strong><svg class="result-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M6 18 18 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>{% trans "حاول مرة أخرى" %}</strong>
+         {% if card.result.explanation %}
+           <h3>{% trans "الشرح" %}</h3>
+           <p><span lang="{{ card.result.language }}" dir="auto">{{ card.result.explanation }}</span>
+@@ -20,7 +20,7 @@ <h3>{% trans "الشرح" %}</h3>
+     {% endif %}
+   {% endif %}
+   {% if card.prompt %}
+-    <p>{% include "curriculum/localized_text.html" with value=card.prompt only %}</p>
++    <p class="practice-prompt">{% include "curriculum/localized_text.html" with value=card.prompt only %}</p>
+     <form class="practice-form" method="post" action="{% url 'curriculum:exercise-submit' lesson.id card.id %}">
+       {% csrf_token %}
+       <input type="hidden" name="token" value="{{ card.token }}">
+diff --git a/templates/curriculum/_screen.html b/templates/curriculum/_screen.html
+index 904032f..b2bfb3f 100644
+--- a/templates/curriculum/_screen.html
++++ b/templates/curriculum/_screen.html
+@@ -2,9 +2,9 @@
+ {% if screen_block %}
+   <section class="card lesson-block lesson-block-{{ screen_block.kind }}">
+     {% if screen_block.kind == "example" %}
+-      <h2>{% trans "مثال" %}</h2>
++      <h2 class="note-heading"><span class="note-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M9 17h6m-5 3h4M8 13a6 6 0 1 1 8 0c-1 1-1 2-1 3H9c0-1 0-2-1-3Z" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>{% trans "مثال" %}</h2>
+     {% elif screen_block.kind == "note" %}
+-      <h2>{% trans "ملاحظة" %}</h2>
++      <h2 class="note-heading"><span class="note-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M9 17h6m-5 3h4M8 13a6 6 0 1 1 8 0c-1 1-1 2-1 3H9c0-1 0-2-1-3Z" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>{% trans "ملاحظة" %}</h2>
+     {% endif %}
+     <p>{% include "curriculum/localized_text.html" with value=screen_block.content only %}</p>
+   </section>
+diff --git a/templates/curriculum/lesson.html b/templates/curriculum/lesson.html
+index b63580d..f72f3a2 100644
+--- a/templates/curriculum/lesson.html
++++ b/templates/curriculum/lesson.html
+@@ -1,13 +1,11 @@
+ {% extends "base.html" %}
+ {% load i18n %}
+ {% block title %}{{ lesson.localized_title.text }} — {% trans "نقراو" %}{% endblock %}
++{% block band_title %}<h1>{% include "curriculum/localized_text.html" with value=lesson.localized_title only %}</h1>{% endblock %}
++{% block band_context %}<p class="lesson-unit">{% include "curriculum/localized_text.html" with value=lesson.unit.localized_title only %}</p>{% endblock %}
+ {% block content %}
+-<article class="lesson-reader">
+-  <header class="lesson-heading">
+-    <a class="lesson-back" href="{% if request.static_preview %}{{ request.preview_links.programme }}{% else %}{% url 'preview-programme' %}{% endif %}">‹ {% trans "بنية البرنامج" %}</a>
+-    <p class="lesson-unit">{% include "curriculum/localized_text.html" with value=lesson.unit.localized_title only %}</p>
+-    <h1>{% include "curriculum/localized_text.html" with value=lesson.localized_title only %}</h1>
+-  </header>
++<article class="lesson-reader{% if next_screen %} has-next{% endif %}">
++  <div class="lesson-heading"><a class="lesson-back" href="{% if request.static_preview %}{{ request.preview_links.programme }}{% else %}{% url 'preview-programme' %}{% endif %}"><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 6-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg> {% trans "بنية البرنامج" %}</a></div>
+ 
+   {% if request.static_preview %}
+     <section class="card lesson-gate">
+@@ -23,9 +21,11 @@ <h2>{% trans "تسجيل الدخول مطلوب" %}</h2>
+       </div>
+       <progress class="lesson-meter" value="{{ screen }}" max="{{ total }}" aria-label="{% trans 'تقدم الدرس' %}"></progress>
+       {% include "curriculum/_screen.html" with screen_block=screen_block only %}
+-      <nav class="lesson-nav" aria-label="{% trans 'التنقل في الدرس' %}">
++      <nav class="lesson-nav{% if next_screen %} fixed-actions{% endif %}" aria-label="{% trans 'التنقل في الدرس' %}">
++        <div class="lesson-nav-inner">
+         {% if previous %}<a class="lesson-button secondary" href="?screen={{ previous }}">{% trans "السابق" %}</a>{% endif %}
+         {% if next_screen %}<a class="lesson-button" href="?screen={{ next_screen }}">{% trans "التالي" %}</a>{% endif %}
++        </div>
+       </nav>
+       {% if screen == total and exercise_cards %}
+         <section id="exercices">
+diff --git a/templates/preview/tree.html b/templates/preview/tree.html
+index 5b47011..c61fda0 100644
+--- a/templates/preview/tree.html
++++ b/templates/preview/tree.html
+@@ -1,36 +1,40 @@
+ {% extends "base.html" %}
+ {% load i18n %}
+ {% block title %}{% translate "بنية البرنامج — معاينة نقراو" %}{% endblock %}
++{% block band_variant %}long-context{% endblock %}
++{% block band_title %}<h1>{% translate "بنية البرنامج" %}</h1>{% endblock %}
++{% block band_context %}<p>{% translate "كل المستويات والمواد كما هي في قاعدة البيانات، ببيانات تجريبية فقط." %}</p>{% endblock %}
+ {% block content %}
+ {% get_current_language as current_language %}
+-<section class="hero">
+-  <h1>{% translate "بنية البرنامج" %}</h1>
+-  <p>{% translate "كل المستويات والمواد كما هي في قاعدة البيانات، ببيانات تجريبية فقط." %}</p>
+-</section>
+ {% for cycle in cycles %}
+-<section class="card">
+-  <h2>{% include "curriculum/localized_text.html" with value=cycle.cycle.localized_name only %}</h2>
++<section class="cycle-group">
++  <h2 class="cycle-heading">{% include "curriculum/localized_text.html" with value=cycle.cycle.localized_name only %}</h2>
+   {% for block in cycle.blocks %}
+-    <h3>{% include "curriculum/localized_text.html" with value=block.level.localized_name only %}</h3>
++    <section class="card level-card">
++      <h3 class="level-heading"><span class="level-badge"><svg class="level-star" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path fill="currentColor" d="M5 0 6.5 3.4 10 3.8 7.4 6.3 8 10 5 8.2 2 10 2.6 6.3 0 3.8 3.5 3.4Z"/></svg>{% include "curriculum/localized_text.html" with value=block.level.localized_name only %}</span></h3>
+     {% for row in block.rows %}
+-      <p class="offering">
++      <div class="offering-group">
++      <div class="offering">
+         <strong>{% include "curriculum/localized_text.html" with value=row.subject.localized_name only %}</strong>
+         {% if current_language == "ar" and row.subject.name_fr %}<span class="fr" dir="ltr" lang="fr">{{ row.subject.name_fr }}</span>{% endif %}
+         {% if row.streams %}<span class="streams">{% translate "الشعب" %}: {% for stream in row.streams %}{% include "curriculum/localized_text.html" with value=stream.localized_name only %}{% if not forloop.last %} · {% endif %}{% endfor %}</span>{% endif %}
+-        <span class="units">{% translate "الوحدات المنشورة" %}: {{ row.units_count }}</span>
+-      </p>
++        <span class="units">{% translate "الوحدات المنشورة" %}: <strong>{{ row.units_count }}</strong></span>
++      </div>
+       {% if row.units %}
+         <ul class="units-list">
+           {% for unit in row.units %}
+-            <li>{% include "curriculum/localized_text.html" with value=unit.record.localized_title only %} <small>({% translate "الدروس" %}: {{ unit.lessons_count }})</small>
++            <li>
++              <div class="unit-row"><span class="unit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 4h14v16H5zM9 4v16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><div class="unit-copy"><span class="unit-title">{% include "curriculum/localized_text.html" with value=unit.record.localized_title only %}</span> <small class="unit-count">({% translate "الدروس" %}: <strong>{{ unit.lessons_count }}</strong>)</small></div></div>
+               {% if demo_lesson and unit.record.pk == demo_lesson.unit_id %}
+-                <p><a class="lesson-button" href="{% if request.static_preview %}{{ request.preview_links.lesson }}{% else %}{% url 'curriculum:lesson' demo_lesson.id %}{% endif %}">{% trans "افتح الدرس" %}: {% include "curriculum/localized_text.html" with value=demo_lesson.localized_title only %}</a></p>
++                <p class="unit-actions"><a class="lesson-button" href="{% if request.static_preview %}{{ request.preview_links.lesson }}{% else %}{% url 'curriculum:lesson' demo_lesson.id %}{% endif %}"><span>{% trans "افتح الدرس" %}: {% include "curriculum/localized_text.html" with value=demo_lesson.localized_title only %}</span><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></a></p>
+               {% endif %}
+             </li>
+           {% endfor %}
+         </ul>
+       {% endif %}
++      </div>
+     {% endfor %}
++    </section>
+   {% endfor %}
+ </section>
+ {% endfor %}

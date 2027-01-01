@@ -1,0 +1,327 @@
+PR #6 review evidence — Revision 2
+Base: 9b410e677ddc47f1e228ba4938070da515253aa9
+Head: 24bdb4514b45f7f46b3a5c9d14c3b24aa5c4c53f
+Draft and unmerged at collection time. The original checks did not publish the candidate; this separately owner-authorized review pack is not a deployment or merge.
+
+Test-count explanation: the P1 base had 96 tests. Revision 2 adds exactly three new regression/security tests for the owner-authorized font exception; 96 + 3 = 99. No existing test was modified. The three cover the exact four approved assets and total byte budget, rejection of an approved font at an unapproved relative path, and rejection of changed bytes at an approved path. Both final pre-PR and check-all runs reported 99 tests with all 15 audit checks passing. The local logs below were taken during the original review; only local checkout paths are replaced.
+
+=== Original review report (recorded before review pack publication) ===
+# Nakraw design refresh — Revision 2 review evidence
+
+**Status: draft; independent review required.** Base `9b410e677ddc47f1e228ba4938070da515253aa9` (P1, PR #4); `content/curriculum-mapping` remains separate. The base tree was verified against GitHub before work. This repository snapshot was reconstructed byte-for-byte for local tests; remote CI runs against the real Git history. No main push or public preview publication. the owner subsequently authorized exactly the four font assets in the existing audit; repository security rules require the accompanying narrow regression tests.
+
+## Scope
+
+- Reworked the single stylesheet and the existing base, home, programme, login, lesson, exercise and screen templates. The manifest and meta theme colour follow the palette. One SVG ornament, rounded brand band, gold rule, segmented language selector, level cards, existing counters as chips, icon tiles, secondary unit CTA, native progress, note and exercise treatments (preview disclosures retain a neutral informational treatment), fixed next/previous on non-final reader screens, RTL chevrons, focus and reduced motion.
+- Kept all translation keys, literal words, hrefs, form actions/fields, CSRF, JavaScript, data, route and P1 code/test files. Existing test files remain unchanged; three new security tests cover the owner-authorized whitelist. Navigation moves below the band as presentation only; the original back glyph is now a decorative SVG as specified. The visible existing level label is the badge, rather than adding a separately printed code to Arabic or duplicating the code in French.
+- Long French mobile heading context sits alongside the title and wraps without truncation, preserving the 118 px budget. Text on the band has solid dark green backing to keep contrast independent of the ornament. Inactive language segments use the same dark green; `aria-current` and no-JS navigation remain intact.
+- No invented levels-open summary, hearts/lives, progress percentage or ring, extra XP, skip action, new metrics, diagram labels, formula, hints or unit data. Unit rows without a current URL remain non-clickable; the existing lesson link is a secondary full-width target. The last lesson screen retains both independent exercise POST forms, rather than moving their submit buttons into a fake single fixed action bar. The non-final reader bar keeps the existing primary Next and optional Previous. No new bottom navigation route or icon library. Dark mode excluded.
+- This document is the scoped work claim and evidence; Revision 2 restricts changes to `docs/design/` rather than the normal workboard/changelog. Existing WORKBOARD and CHANGELOG untouched. The implementation uses the approved mockups only as visual direction, never their invented data.
+
+## Owner-authorized font exception — resolved
+
+The original gate rejected `.woff2` even when the files were legitimate; `evidence/font-audit-conflict.txt` records that isolated negative test before the ruling. The owner explicitly authorized a narrow exception. `scripts/audit_public_preview.py` now recognizes **only the following exact relative paths and SHA-256 digests** in the `only public asset types` check. The global extension allowlist and every other audit rule are unchanged. No preview-builder or service-worker change. Three new security tests verify the exact approved assets and budget, reject the same font outside its approved path, and reject changed bytes at an approved path; the original tests including planted-token rejection remain unchanged.
+
+| File under `static/fonts/` | Bytes |
+|---|---:|
+| ibm-plex-sans-arabic-400.woff2 | 36,648 |
+| ibm-plex-sans-arabic-600.woff2 | 39,092 |
+| ibm-plex-sans-400.woff2 | 18,000 |
+| ibm-plex-sans-600.woff2 | 19,124 |
+| **Total (four WOFF2 assets)** | **112,864** |
+
+Source: upstream language-range WOFF2 subsets from `@fontsource/ibm-plex-sans-arabic@4.5.10` (Arabic subset, 400/600) and `@fontsource/ibm-plex-sans@4.5.10` (Latin subset, 400/600), original bytes, not wrapper CSS or packages. The earlier newer subsets were 130,564 bytes; these original-font subsets already fit without further destructive subsetting. FontTools 4.61.1 inspected the original font cmaps, font families, weights and metrics; no additional local subsetting was applied, and the upstream subset generator was not independently verified. Keeping original bytes avoids renaming the reserved OFL family or narrowing teacher-authored content to only today's sample strings. `static/fonts/OFL.txt` carries the IBM SIL OFL 1.1 notice (not a fifth font). No new project dependency, CDN or build step. All existing Arabic and French captured codepoints are present in both weights; visually inspected captures have no tofu. Local metric-adjusted fallback aliases use `size-adjust`, ascent/descent/line-gap overrides and no extra network requests. Latin faces have explicit Latin unicode ranges. The worker SHELL is unchanged; font files are not added to offline precache, and a local fallback is used when necessary.
+
+## Verification
+
+| Check | Observed result |
+|---|---|
+| Base `./scripts/pre_pr.sh` | 96 tests, 15/15 audit, checks and migrations green |
+| Refresh `./scripts/pre_pr.sh` | 99 tests, 15/15 audit |
+| Refresh `make check-all` | 99 tests, 15/15 audit |
+| `python scripts/check_translation_catalogs.py` | en/fr each 56 UI messages, PO/MO match |
+| Django checks and migration dry-run | no issues, no changes |
+| `node scripts/test_preview_worker.js _site` | PASS: live HTML/API excluded, static language pages isolated by exact URL |
+| Browser checks | 48 page/viewport checks, 390 and effective 195 CSS px (200% reflow approximation); no horizontal overflow; all rendered anchor/button targets >=44px, MCQ choice labels >=44px; live and static language switches work with JavaScript disabled; native lesson progress and exercise forms retained |
+| Font coverage | 106 distinct rendered non-whitespace AR/FR codepoints covered by both weight pairs; inspected screenshots no tofu |
+| Font swap | 48/48 delayed 700 ms font loads (all three locales, eight page states, two viewport sizes); header/preview/card edge geometry identical to 0.1 CSS px; maximum measured CLS 0.026943 (nonzero internal text movement). Tested Chromium 158/local fallback fonts, not every device. |
+| Static text | 15/15 generated HTML documents have same lexical text multiset, including English; gettext keys unchanged |
+| Before/after browser content | 32 paired captures have the same lexical text, links and form field names/actions (except normal randomized numeric practice values and intentionally replaced decorative breadcrumb glyph). No new counter. |
+| Public gate | ar/fr/en each zero forms, exercise blocks and lesson screen blocks; existing privacy tests green |
+| CSS | 21,271 bytes unminified, one file (base 6,161 bytes; larger, within 22KB). No raw CSS colour, radius, gap or shadow outside `:root` (except `none`/zero and specified SVG attributes). |
+| Font files | 4 WOFF2 files / 112,864 bytes, within 120KB; SIL OFL notice separately included |
+| Browser HTTP requests | 6 ar / 5 fr observed page responses (document + CSS + 4/3 local fonts, service workers blocked for measurement; browser-owned PWA requests may be separate). No new JS or images. |
+| Header at 390 | maximum 117 px including preview strip, across all three locales; ar programme 117 / fr programme 116 / en programme 99 |
+| Preview build | 237,217 bytes, 15/15 audit in raw logs; no public publication from PR |
+| Remote checks | see real Actions run links in PR description; do not infer from local tests |
+
+### Contrast (resolved CSS values on built pages, WCAG relative luminance)
+
+| Foreground / background | Ratio | Use |
+|---|---:|---|
+| white / #2f8502 | 4.69:1 | primary buttons |
+| white / #276b00 | 6.58:1 | header text surfaces and inactive language segments |
+| white / #58cc02 | 2.09:1 | forbidden for text; decorative only |
+| #3c3c3c / white | 11.03:1 | body |
+| #5f6b78 / white | 5.44:1 | muted |
+| #5f6b78 / #f6f9fc | 5.15:1 | muted canvas |
+| #1b5e00 / #e7f7d4 | 7.04:1 | level badge / correct result |
+| #08688f / #e3f4fe | 5.50:1 | practice label / field |
+| #6b5300 / #fff8e1 | 6.91:1 | note |
+| #b91c1c / white | 6.47:1 | error |
+| #b91c1c / #fdecec | 5.66:1 | incorrect result |
+| #2f8502 / #e3e9ef | 3.83:1 | native progress (non-text) |
+
+## Raw evidence
+
+- `before/` and `after/`: each 32 unaltered Chromium 158 screenshots. Arabic and French, 390x844 and 1280x800. Home, programme, gate, preview login, real login, authenticated reader first screen, example screen, final reader exercises (scrolled to exercises to show both real forms). Only synthetic data. Browser contexts disabled service workers to ensure the exact build was rendered. No credentials in screenshots.
+- `evidence/base-pre-pr.txt`, `evidence/refresh-checks.txt`: direct command outputs (trailing spaces from the audit formatter trimmed only).
+- `evidence/browser-checks.json`: viewport checks and computed contrast pairs.
+- `evidence/screenshot-measurements.json`: actual per-capture dimensions and content differences (random numeric values only); no session cookies or signed form data.
+- `evidence/font-audit-conflict.txt`: historical isolated negative test before the approved exception, not the candidate audit result.
+- `evidence/font-audit-tests.txt`: all three narrow regression tests.
+- `evidence/font-assets.json`: source, exact per-file sizes/digests, cmap coverage and metadata.
+- `evidence/font-swap.json`: browser measurements before and after delayed font loads.
+
+## Reviewer instructions
+
+Inspect the nine presentation files, four font assets and license, the one narrowly authorized audit change and three new regression tests, and paired phone/desktop screenshots. Verify genuine P1 reader flow, no data/wording/translation changes, and the exact allowlist hashes. No existing test, other security gate, worker rule, P1 Python, localization or curriculum file changed. Keep this PR draft; the owner alone merges after independent review.
+
+=== Recorded base pre-PR ===
+==> 1/5 style
+All checks passed!
+en: 56 UI messages, PO/MO match
+fr: 56 UI messages, PO/MO match
+==> 2/5 Django checks
+System check identified no issues (0 silenced).
+==> 3/5 migrations complete
+No changes detected
+==> 4/5 tests
+Creating test database for alias 'default'...
+.............[local checkout]/.venv/lib/python3.12/site-packages/django/core/handlers/base.py:61: UserWarning: No directory at: [local checkout]/staticfiles/
+  mw_instance = middleware(adapted_handler)
+2027-01-01 06:43:01,334 WARNING django.request Not Found: /api/attempts/2
+.2027-01-01 06:43:01,342 WARNING django.request Not Found: /api/attempts/2
+.2027-01-01 06:43:01,349 WARNING django.request Not Found: /api/attempts/2
+.................................2027-01-01 06:43:01,794 WARNING django.security.csrf Forbidden (CSRF cookie not set.): /i18n/setlang/
+.......................2027-01-01 06:43:02,630 WARNING django.request Not Found: /lecons/8/
+.......2027-01-01 06:43:02,965 WARNING django.request Method Not Allowed (GET): /lecons/9/exercice/16/
+..2027-01-01 06:43:03,005 WARNING django.security.csrf Forbidden (CSRF cookie not set.): /lecons/9/exercice/16/
+.2027-01-01 06:43:03,024 WARNING django.request Not Found: /lecons/9/exercice/18/
+...............
+----------------------------------------------------------------------
+Ran 96 tests in 1.991s
+
+OK
+Destroying test database for alias 'default'...
+Found 96 test(s).
+System check identified no issues (0 silenced).
+==> 5/5 publishing audit (only if a build exists)
+public preview build: _site
+private repository: [local checkout]
+  [PASS] site has files                    23 files
+  [PASS] site size under 2 MB              72281 bytes
+  [PASS] only public asset types           html/css/js/svg/manifest only
+  [PASS] no secret file names              none
+  [PASS] no credentials or tokens          none
+  [PASS] no personal names                 none
+  [PASS] relative paths only               ok
+  [PASS] robots.txt disallows crawling
+  [PASS] nojekyll present
+  [PASS] no secret file tracked            none
+  [PASS] gitignore covers .env
+  [PASS] gitignore covers *.key
+  [PASS] gitignore covers backups/
+  [PASS] git history has no secret         clean
+  [PASS] git history has no personal name  clean
+
+all 15 checks passed — safe to publish.
+
+all pre-PR checks passed. Open the pull request with the template.
+
+=== Recorded final refresh checks ===
+waiting for server to start.... done
+server started
+static preview built in [local checkout]/_site (28 files)
+==> 1/5 style
+All checks passed!
+en: 56 UI messages, PO/MO match
+fr: 56 UI messages, PO/MO match
+==> 2/5 Django checks
+System check identified no issues (0 silenced).
+==> 3/5 migrations complete
+No changes detected
+==> 4/5 tests
+Creating test database for alias 'default'...
+.............2027-01-01 07:01:27,402 WARNING django.request Not Found: /api/attempts/2
+.2027-01-01 07:01:27,433 WARNING django.request Not Found: /api/attempts/2
+.2027-01-01 07:01:27,461 WARNING django.request Not Found: /api/attempts/2
+.................................2027-01-01 07:01:28,070 WARNING django.security.csrf Forbidden (CSRF cookie not set.): /i18n/setlang/
+.......................2027-01-01 07:01:29,109 WARNING django.request Not Found: /lecons/8/
+.......2027-01-01 07:01:29,477 WARNING django.request Method Not Allowed (GET): /lecons/9/exercice/16/
+..2027-01-01 07:01:29,590 WARNING django.security.csrf Forbidden (CSRF cookie not set.): /lecons/9/exercice/16/
+.2027-01-01 07:01:29,616 WARNING django.request Not Found: /lecons/9/exercice/18/
+..................
+----------------------------------------------------------------------
+Ran 99 tests in 2.673s
+
+OK
+Destroying test database for alias 'default'...
+Found 99 test(s).
+System check identified no issues (0 silenced).
+==> 5/5 publishing audit (only if a build exists)
+public preview build: _site
+private repository: [local checkout]
+  [PASS] site has files                    28 files
+  [PASS] site size under 2 MB              237217 bytes
+  [PASS] only public asset types           html/css/js/svg/manifest only
+  [PASS] no secret file names              none
+  [PASS] no credentials or tokens          none
+  [PASS] no personal names                 none
+  [PASS] relative paths only               ok
+  [PASS] robots.txt disallows crawling
+  [PASS] nojekyll present
+  [PASS] no secret file tracked            none
+  [PASS] gitignore covers .env
+  [PASS] gitignore covers *.key
+  [PASS] gitignore covers backups/
+  [PASS] git history has no secret         clean
+  [PASS] git history has no personal name  clean
+
+all 15 checks passed — safe to publish.
+
+all pre-PR checks passed. Open the pull request with the template.
+./scripts/pre_pr.sh
+==> 1/5 style
+All checks passed!
+en: 56 UI messages, PO/MO match
+fr: 56 UI messages, PO/MO match
+==> 2/5 Django checks
+System check identified no issues (0 silenced).
+==> 3/5 migrations complete
+No changes detected
+==> 4/5 tests
+Creating test database for alias 'default'...
+.............2027-01-01 07:01:31,741 WARNING django.request Not Found: /api/attempts/2
+.2027-01-01 07:01:31,764 WARNING django.request Not Found: /api/attempts/2
+.2027-01-01 07:01:31,783 WARNING django.request Not Found: /api/attempts/2
+.................................2027-01-01 07:01:32,291 WARNING django.security.csrf Forbidden (CSRF cookie not set.): /i18n/setlang/
+.......................2027-01-01 07:01:33,334 WARNING django.request Not Found: /lecons/8/
+.......2027-01-01 07:01:33,704 WARNING django.request Method Not Allowed (GET): /lecons/9/exercice/16/
+..2027-01-01 07:01:33,803 WARNING django.security.csrf Forbidden (CSRF cookie not set.): /lecons/9/exercice/16/
+.2027-01-01 07:01:33,827 WARNING django.request Not Found: /lecons/9/exercice/18/
+..................
+----------------------------------------------------------------------
+Ran 99 tests in 2.486s
+
+OK
+Destroying test database for alias 'default'...
+Found 99 test(s).
+System check identified no issues (0 silenced).
+==> 5/5 publishing audit (only if a build exists)
+public preview build: _site
+private repository: [local checkout]
+  [PASS] site has files                    28 files
+  [PASS] site size under 2 MB              237217 bytes
+  [PASS] only public asset types           html/css/js/svg/manifest only
+  [PASS] no secret file names              none
+  [PASS] no credentials or tokens          none
+  [PASS] no personal names                 none
+  [PASS] relative paths only               ok
+  [PASS] robots.txt disallows crawling
+  [PASS] nojekyll present
+  [PASS] no secret file tracked            none
+  [PASS] gitignore covers .env
+  [PASS] gitignore covers *.key
+  [PASS] gitignore covers backups/
+  [PASS] git history has no secret         clean
+  [PASS] git history has no personal name  clean
+
+all 15 checks passed — safe to publish.
+
+all pre-PR checks passed. Open the pull request with the template.
+en: 56 UI messages, PO/MO match
+fr: 56 UI messages, PO/MO match
+
+=== Recorded isolated font security tests ===
+test_changed_font_at_exact_path_is_rejected (apps.core.tests.test_design_font_audit.DesignFontAuditTests.test_changed_font_at_exact_path_is_rejected) ... ok
+test_exact_four_approved_font_files_pass_within_budget (apps.core.tests.test_design_font_audit.DesignFontAuditTests.test_exact_four_approved_font_files_pass_within_budget) ... ok
+test_same_font_at_unapproved_path_is_rejected (apps.core.tests.test_design_font_audit.DesignFontAuditTests.test_same_font_at_unapproved_path_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.003s
+
+OK
+Found 3 test(s).
+Skipping setup of unused database(s): default.
+System check identified no issues (0 silenced).
+
+=== Font asset metadata ===
+{
+  "source_method": "Unmodified upstream Arabic/Latin language-range subsets; no local subsetting or new project dependency.",
+  "inspection_tool": "FontTools 4.61.1",
+  "license_notice": "static/fonts/OFL.txt",
+  "faces": [
+    {
+      "path": "static/fonts/ibm-plex-sans-400.woff2",
+      "bytes": 18000,
+      "sha256": "fcecb97c12786d7a9387a81e74e4179790fd84425c9c75be1aec3aed645bf6e2",
+      "source": "@fontsource/ibm-plex-sans@4.5.10",
+      "family": "IBM Plex Sans",
+      "version": "Version 3.2",
+      "weight": 400,
+      "cmap_count": 223,
+      "license_url": "http://scripts.sil.org/OFL"
+    },
+    {
+      "path": "static/fonts/ibm-plex-sans-600.woff2",
+      "bytes": 19124,
+      "sha256": "bf4eae9216be01f9a411ac93c5008eb38a3abdbb12fdb50ef974a4599e90220a",
+      "source": "@fontsource/ibm-plex-sans@4.5.10",
+      "family": "IBM Plex Sans SemiBold",
+      "version": "Version 3.2",
+      "weight": 600,
+      "cmap_count": 223,
+      "license_url": "http://scripts.sil.org/OFL"
+    },
+    {
+      "path": "static/fonts/ibm-plex-sans-arabic-400.woff2",
+      "bytes": 36648,
+      "sha256": "0c203c13df6383796b7875b6d380cb8ca2ed4948b9fc8cfc1098737aa7d1b63d",
+      "source": "@fontsource/ibm-plex-sans-arabic@4.5.10",
+      "family": "IBM Plex Sans Arabic",
+      "version": "Version 1.1",
+      "weight": 400,
+      "cmap_count": 460,
+      "license_url": "http://scripts.sil.org/OFL"
+    },
+    {
+      "path": "static/fonts/ibm-plex-sans-arabic-600.woff2",
+      "bytes": 39092,
+      "sha256": "2a2aefd632cf8d5533369541e4ab154782d3df44e7eefed1a79ec5c4b609343a",
+      "source": "@fontsource/ibm-plex-sans-arabic@4.5.10",
+      "family": "IBM Plex Sans Arabic SemiBold",
+      "version": "Version 1.1",
+      "weight": 600,
+      "cmap_count": 460,
+      "license_url": "http://scripts.sil.org/OFL"
+    }
+  ],
+  "total_bytes": 112864,
+  "unique_rendered_codepoints_ar_fr": 106,
+  "missing_by_weight": {
+    "400": [],
+    "600": []
+  },
+  "visual_inspection": "No tofu observed on Arabic and French programme and reader/exercise screenshots at phone & desktop dimensions."
+}
+
+=== Selected review screenshots (original unmodified PNG files) ===
+after/programme-ar-390x844.png — 390x844 — original Git blob bcf8b62b1b1c464c20c6c93d6f7aa48d743ed9bf
+before/programme-ar-390x844.png — 390x844 — original Git blob 1d65fa831bc149b5683c017c3a1cb4e4a0edee6a
+after/programme-fr-390x844.png — 390x844 — original Git blob 9c04dab2cc09f4c0f05d4a218d5c489c72d04076
+after/reader-exercise-ar-390x844.png — 390x844 — original Git blob 1585f93890f78005fcdba1b82021e83d1201c5ad
+after/gate-ar-390x844.png — 390x844 — original Git blob 5cf36a60cba607c17b17f152ef55a43c3aa3ebfd
+after/home-ar-1280x800.png — 1280x800 — original Git blob 052430bbb9532fed728503d7331a2dee88b56523
+after/reader-fr-390x844.png — 390x844 — original Git blob d2e713950c02e409548951506efd3ad400187d29
+The two screenshots requested as lesson-ar and lesson-fr are, respectively, after/reader-exercise-ar-390x844.png (exercise block) and after/reader-fr-390x844.png (lesson). They are authenticated demo-reader captures with synthetic data, not the public gate. The published pack is separate from deployment of the public preview; no PR merge or source repository changes.
