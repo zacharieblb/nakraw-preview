@@ -1,3 +1,28 @@
+## Independent review follow-up — two required visual corrections (head `88ca0e0b6dfa5ffd0cf394d87664e471788e8eda`)
+
+**Draft; no merge.** The independent reviewer returned CHANGES REQUIRED for two visual issues only; all other reviewed criteria passed. The only new commit changes two declarations in `static/css/app.css`:
+- Mobile LTR long-context uses `align-items: start` so the title starts alongside the first intro line rather than floating in the vertical centre. Retains the original two-column grid, text, and gold rule.
+- At ≤759 CSS px the topbar now uses `padding-block-start: 0; padding-block-end: var(--s-3)` (12px, formerly 2px). This adds 10px of bottom breathing room. The previously reported 117px band height pertains to the prior head; the new spacing intentionally increases mobile band height.
+- CSS only; no template, string, font, test, dependency, route, audit rule, worker, curriculum, or data changes.
+
+**CSS byte-count correction:** `wc -c` on byte-exact downloads of the original private PR CSS and public review CSS returned **21,271 bytes each**; both were identical Git blob `d85ba855a97c9d91b8daeb1ca438e8ec37dfd65f`. The reviewer's 21,086-byte count is not reproducible from those stored bytes. The revised CSS is **21,287 bytes** (verified by `wc -c`, blob `176f19e67cd83e0c20c4975512c7d81cf6b41417`), under the 22KB budget.
+
+**Re-run on exact new head:** [ci #53103590976](https://github.com/zacharieblb/nakraw/actions/runs/53103590976) and [preview #53103590973](https://github.com/zacharieblb/nakraw/actions/runs/53103590973) both SUCCESS. CI jobs style, tests, preview-audit and preview build/publish-audit passed. Actual logs: 99 tests (96 baseline + 3 existing font-exception regression/security tests), 15/15 public audit, and full `make check-all`/pre-PR gate passed on the branch. Actual public deployment step skipped. Local full suite could not run because local Django/PostgreSQL are unavailable; these are actual remote Actions results, not inferred local results.
+
+**Non-blocking reviewer notes (recorded, not changed in this two-fix revision):**
+- The `--brand-700` plates behind `.brand`, `.band-intro h1`, and `.band-intro p` intentionally provide a solid 6.58:1 white-on-brand text contrast surface independent of the ornamental background; retained for accessibility despite not being in the mockup.
+- English `html[lang="en"] .lesson-gate p` min-block-size is tied to the current two lines of copy and could become fragile with future text; prefer reserve space on the container in a separately scoped follow-up.
+- Prefer fit-content sizing over `display: table` on `.practice-card h2` in a later scoped follow-up.
+- `overflow-wrap: anywhere` on body can break Arabic words; prefer `break-word` after verifying RTL and reflow in a later scoped follow-up.
+
+**New screenshots (all 390×844, original PNGs):** [French programme](https://github.com/zacharieblb/nakraw-preview/blob/main/review/pr6/after/programme-fr-390x844.png), [Arabic programme](https://github.com/zacharieblb/nakraw-preview/blob/main/review/pr6/after/programme-ar-390x844.png), [Arabic gate](https://github.com/zacharieblb/nakraw-preview/blob/main/review/pr6/after/gate-ar-390x844.png). Generated using Chromium 159.0.8154.112 in [private capture workflow #53105218472](https://github.com/zacharieblb/nakraw/actions/runs/53105218472) from the exact audited preview artifact of this PR head; the temporary capture workflow is on a separate private branch, not this PR. Before/after measured the French title-to-intro top difference 8.55 → 0 CSS px; the subtitle bottom gap increased 2 → 12 px on all three pages. Band height including preview strip: 126.38px French, 126.88px Arabic programme/gate (the requested additional padding supersedes the prior 118px target for these pages). Zero horizontal overflow; fonts loaded; gate has zero forms and zero lesson/exercise blocks. The four other images in the public evidence pack remain the historical previous-head captures, not newly shot.
+
+---
+
+## Historical evidence — Revision 2 before this two-line review follow-up
+
+The remaining original report is preserved for the previous head `24bdb451`; its metrics, screenshots and run links refer to that head. The current head, byte count and checks are above.
+
 ## Revision 2 — appearance-only candidate, with owner-authorized font exception
 
 **Draft; independent Builder review required.** Base `9b410e677ddc47f1e228ba4938070da515253aa9` (P1); head `24bdb4514b45f7f46b3a5c9d14c3b24aa5c4c53f`. PR #5 remains separate. Applied the approved playful Nakraw direction: accessible dark-green ornamental brand band, gold rule, segmented language control, level cards and honest counts, unit icon tiles, secondary CTA, native progress, notes/exercises and original reader navigation. No route, curriculum, data, user-facing wording, gettext key, P1 logic, JavaScript, service worker, preview builder or existing test file changed. Theme colour only in manifest/meta.

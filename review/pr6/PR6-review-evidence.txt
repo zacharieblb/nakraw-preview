@@ -325,3 +325,22 @@ after/gate-ar-390x844.png — 390x844 — original Git blob 5cf36a60cba607c17b17
 after/home-ar-1280x800.png — 1280x800 — original Git blob 052430bbb9532fed728503d7331a2dee88b56523
 after/reader-fr-390x844.png — 390x844 — original Git blob d2e713950c02e409548951506efd3ad400187d29
 The two screenshots requested as lesson-ar and lesson-fr are, respectively, after/reader-exercise-ar-390x844.png (exercise block) and after/reader-fr-390x844.png (lesson). They are authenticated demo-reader captures with synthetic data, not the public gate. The published pack is separate from deployment of the public preview; no PR merge or source repository changes.
+
+
+=== Independent review follow-up — current head 88ca0e0b6dfa5ffd0cf394d87664e471788e8eda ===
+The preceding evidence is historical (previous head 24bdb451). The revised public review pack replaces app.css and exactly three after PNGs; the other four PNGs remain previous-head captures and all template diffs/base.html remain unchanged.
+
+Two CSS changes only: LTR mobile .long-context align-items: start (instead of center); mobile .topbar padding-block-start: 0 and padding-block-end: var(--s-3) (12px rather than 2px).
+
+wc -c on exact private and public original CSS bytes: 21271 each, identical Git blob d85ba855a97c9d91b8daeb1ca438e8ec37dfd65f. 21086 was not reproducible. Revised CSS 21287 bytes (blob 176f19e67cd83e0c20c4975512c7d81cf6b41417), below 22000 bytes. Original and final audited build artifacts differed only in CSS and generated service worker cache digest; all HTML files byte-identical.
+
+GitHub Actions on current PR head: ci 53103590976 SUCCESS; preview 53103590973 SUCCESS; actual test logs show 99 passed (96 base + 3 security tests for the font exception), 15/15 audit and full make check-all passed. Public deployment step skipped. Local suite was unavailable due to dependencies; remote verification was genuine.
+
+Private capture run 53105218472, Chromium 159.0.8154.112, DPR=1, 390×844, fonts loaded, exact audited artifact from preview run 53103590973 (SHA-256 6050eefb37f77f2dd23d9dcf724593cad367383808da582806abea7b5503d24d). Original/final artifacts compared and regression assertions passed. French title top relative to intro top: 8.546875 → 0 px. Bottom padding and subtitle-to-bottom gap: 2 → 12 px all three pages. Total band including preview strip: French programme 116.375 → 126.375; Arabic programme and gate 116.875 → 126.875. Zero horizontal overflow; public gate has zero forms or lesson/exercise blocks. New screenshots are original PNGs, no cropping or resampling.
+
+after/programme-fr-390x844.png — 390x844 — 83951 bytes — Git blob a0dc07525f2274f640b7655d2f43569d33b8c539
+after/programme-ar-390x844.png — 390x844 — 80306 bytes — Git blob 8c0d85c84f5ba2fc5e78a5b9cc5fc1215b3cc64a
+after/gate-ar-390x844.png — 390x844 — 56460 bytes — Git blob 421b39bceac2b9ef000f9bc9722f7c4f46941ee4
+
+Non-blocking points: the brand-700 backing preserves measured white-on-solid-brand contrast over ornament; English gate text-height rule is fragile and container sizing preferable; practice-card h2 fit-content preferable to display:table; body overflow-wrap:anywhere may break Arabic words, so consider break-word in separate verified follow-up. No change to those notes in the two-fix revision.
+PR #6 remains Draft; no merge; no application deployment. The capture workflow exists only on private temporary review/pr6-visual-capture branch.

@@ -333,7 +333,7 @@ form input:not([type="hidden"]):not([type="radio"]) { inline-size: 100%; min-blo
 .practice-choice:has(input:checked) { background: var(--info-50); border-color: var(--info-600); }
 .practice-choice:has(input:focus-visible) { outline: 2px solid var(--brand-700); outline-offset: 2px; }
 @media (max-width: 759px) {
-  .topbar { padding-block: 0 var(--subtitle-gap); }
+  .topbar { padding-block-start: 0; padding-block-end: var(--s-3); }
   .language-control { border: 0; outline: 1px solid var(--brand-line); outline-offset: -1px; }
   .band-intro { margin-block-start: 0; }
   .rule { margin-block: 0; }
@@ -341,7 +341,7 @@ form input:not([type="hidden"]):not([type="radio"]) { inline-size: 100%; min-blo
   html[lang="en"] .lesson-gate p { min-block-size: calc(2 * 1.65em); }
 }
 @media (min-width: 340px) and (max-width: 759px) {
-  html[dir="ltr"] .long-context { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-2); align-items: center; }
+  html[dir="ltr"] .long-context { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-2); align-items: start; }
 }
 @media (min-width: 760px) {
   body { font-size: 1rem; }
