@@ -6,7 +6,7 @@
   <title>Programme — aperçu de Nakraw</title>
   <meta name="description" content="Nakraw — plateforme éducative de physique, technologie et génie des procédés, collège et lycée">
   <link rel="manifest" href="static/manifest.webmanifest">
-  <meta name="theme-color" content="#0f766e">
+  <meta name="theme-color" content="#276b00">
   <link rel="icon" href="static/icons/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="static/css/app.css">
 </head>
@@ -15,13 +15,19 @@
     <div class="preview-banner">Aperçu — données fictives uniquement, aucun compte réel</div>
   
   <header class="topbar">
-    <a class="brand" href="index-fr.html">Nakraw</a>
-    <nav class="primary-nav">
-      <a href="programme-fr.html">Programme</a>
-      
-        <a href="login-fr.html">Connexion</a>
-      
-    </nav>
+    <svg class="orn" width="100%" height="100%" aria-hidden="true" preserveAspectRatio="none">
+      <defs>
+        <pattern id="nakraw-orn" width="44" height="44" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <path d="M22 3l5.5 13.5L41 22l-13.5 5.5L22 41l-5.5-13.5L3 22l13.5-5.5z" fill="none" stroke="#ffffff" stroke-width="1"/>
+          <circle cx="22" cy="22" r="1.8" fill="#ffffff"/>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#nakraw-orn)"/>
+    </svg>
+    <div class="band-inner">
+      <div class="brand-row">
+    <a class="brand" href="index-fr.html"><svg class="brand-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><circle class="mark-ring" cx="19" cy="19" r="18" stroke-width="2"/><circle cx="19" cy="19" r="12" fill="currentColor"/><path class="mark-glyph" d="M10 13h7v12h-7zm11 0h7v12h-7z"/><path d="M19 13v12" stroke="currentColor" stroke-width="2"/></svg>Nakraw</a>
+
     <div class="language-control" role="group" aria-label="Langue">
       
         
@@ -33,112 +39,145 @@
         
       
     </div>
+      </div>
+      <section class="hero band-intro long-context">
+        <div class="band-title">
+          <h1>Programme</h1>
+          <div class="rule" aria-hidden="true"><i></i><span></span><i></i></div>
+        </div>
+        <p>Tous les niveaux et matières issus de la base de données, avec des données de démonstration uniquement.</p>
+      </section>
+    </div>
   </header>
+    <nav class="primary-nav">
+      <a href="programme-fr.html">Programme</a>
+      
+        <a href="login-fr.html">Connexion</a>
+      
+    </nav>
   <main>
     
 
-<section class="hero">
-  <h1>Programme</h1>
-  <p>Tous les niveaux et matières issus de la base de données, avec des données de démonstration uniquement.</p>
-</section>
 
-<section class="card">
-  <h2><span lang="fr" dir="auto">Collège</span>
+<section class="cycle-group">
+  <h2 class="cycle-heading"><span lang="fr" dir="auto">Collège</span>
 </h2>
   
-    <h3><span lang="fr" dir="auto">1re année moyenne (1AM)</span>
-</h3>
+    <section class="card level-card">
+      <h3 class="level-heading"><span class="level-badge"><svg class="level-star" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path fill="currentColor" d="M5 0 6.5 3.4 10 3.8 7.4 6.3 8 10 5 8.2 2 10 2.6 6.3 0 3.8 3.5 3.4Z"/></svg><span lang="fr" dir="auto">1re année moyenne (1AM)</span>
+</span></h3>
     
-      <p class="offering">
+      <div class="offering-group">
+      <div class="offering">
         <strong><span lang="fr" dir="auto">Physique et technologie</span>
 </strong>
         
         
-        <span class="units">Unités publiées: 1</span>
-      </p>
+        <span class="units">Unités publiées: <strong>1</strong></span>
+      </div>
       
         <ul class="units-list">
           
-            <li><span lang="fr" dir="auto">La matière et ses transformations</span>
- <small>(Cours: 1)</small>
+            <li>
+              <div class="unit-row"><span class="unit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 4h14v16H5zM9 4v16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><div class="unit-copy"><span class="unit-title"><span lang="fr" dir="auto">La matière et ses transformations</span>
+</span> <small class="unit-count">(Cours: <strong>1</strong>)</small></div></div>
               
-                <p><a class="lesson-button" href="lesson-fr.html">Ouvrir la leçon: <span lang="fr" dir="auto">Les états de la matière</span>
-</a></p>
+                <p class="unit-actions"><a class="lesson-button" href="lesson-fr.html"><span>Ouvrir la leçon: <span lang="fr" dir="auto">Les états de la matière</span>
+</span><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></a></p>
               
             </li>
           
         </ul>
       
+      </div>
     
+    </section>
   
-    <h3><span lang="fr" dir="auto">2e année moyenne (2AM)</span>
-</h3>
+    <section class="card level-card">
+      <h3 class="level-heading"><span class="level-badge"><svg class="level-star" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path fill="currentColor" d="M5 0 6.5 3.4 10 3.8 7.4 6.3 8 10 5 8.2 2 10 2.6 6.3 0 3.8 3.5 3.4Z"/></svg><span lang="fr" dir="auto">2e année moyenne (2AM)</span>
+</span></h3>
     
-      <p class="offering">
+      <div class="offering-group">
+      <div class="offering">
         <strong><span lang="fr" dir="auto">Physique et technologie</span>
 </strong>
         
         
-        <span class="units">Unités publiées: 1</span>
-      </p>
+        <span class="units">Unités publiées: <strong>1</strong></span>
+      </div>
       
         <ul class="units-list">
           
-            <li><span lang="fr" dir="auto">Les phénomènes électriques</span>
- <small>(Cours: 0)</small>
+            <li>
+              <div class="unit-row"><span class="unit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 4h14v16H5zM9 4v16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><div class="unit-copy"><span class="unit-title"><span lang="fr" dir="auto">Les phénomènes électriques</span>
+</span> <small class="unit-count">(Cours: <strong>0</strong>)</small></div></div>
               
             </li>
           
         </ul>
       
+      </div>
     
+    </section>
   
-    <h3><span lang="fr" dir="auto">3e année moyenne (3AM)</span>
-</h3>
+    <section class="card level-card">
+      <h3 class="level-heading"><span class="level-badge"><svg class="level-star" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path fill="currentColor" d="M5 0 6.5 3.4 10 3.8 7.4 6.3 8 10 5 8.2 2 10 2.6 6.3 0 3.8 3.5 3.4Z"/></svg><span lang="fr" dir="auto">3e année moyenne (3AM)</span>
+</span></h3>
     
-      <p class="offering">
+      <div class="offering-group">
+      <div class="offering">
         <strong><span lang="fr" dir="auto">Physique et technologie</span>
 </strong>
         
         
-        <span class="units">Unités publiées: 0</span>
-      </p>
+        <span class="units">Unités publiées: <strong>0</strong></span>
+      </div>
       
+      </div>
     
+    </section>
   
-    <h3><span lang="fr" dir="auto">4e année moyenne (4AM)</span>
-</h3>
+    <section class="card level-card">
+      <h3 class="level-heading"><span class="level-badge"><svg class="level-star" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path fill="currentColor" d="M5 0 6.5 3.4 10 3.8 7.4 6.3 8 10 5 8.2 2 10 2.6 6.3 0 3.8 3.5 3.4Z"/></svg><span lang="fr" dir="auto">4e année moyenne (4AM)</span>
+</span></h3>
     
-      <p class="offering">
+      <div class="offering-group">
+      <div class="offering">
         <strong><span lang="fr" dir="auto">Physique et technologie</span>
 </strong>
         
         
-        <span class="units">Unités publiées: 0</span>
-      </p>
+        <span class="units">Unités publiées: <strong>0</strong></span>
+      </div>
       
+      </div>
     
+    </section>
   
 </section>
 
-<section class="card">
-  <h2><span lang="fr" dir="auto">Lycée</span>
+<section class="cycle-group">
+  <h2 class="cycle-heading"><span lang="fr" dir="auto">Lycée</span>
 </h2>
   
-    <h3><span lang="fr" dir="auto">1re année secondaire (1AS)</span>
-</h3>
+    <section class="card level-card">
+      <h3 class="level-heading"><span class="level-badge"><svg class="level-star" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path fill="currentColor" d="M5 0 6.5 3.4 10 3.8 7.4 6.3 8 10 5 8.2 2 10 2.6 6.3 0 3.8 3.5 3.4Z"/></svg><span lang="fr" dir="auto">1re année secondaire (1AS)</span>
+</span></h3>
     
-      <p class="offering">
+      <div class="offering-group">
+      <div class="offering">
         <strong><span lang="fr" dir="auto">Génie des procédés</span>
 </strong>
         
         <span class="streams">Filières: <span lang="fr" dir="auto">Technique mathématiques</span>
 </span>
-        <span class="units">Unités publiées: 0</span>
-      </p>
+        <span class="units">Unités publiées: <strong>0</strong></span>
+      </div>
       
+      </div>
     
-      <p class="offering">
+      <div class="offering-group">
+      <div class="offering">
         <strong><span lang="fr" dir="auto">Physique</span>
 </strong>
         
@@ -146,25 +185,31 @@
  · <span lang="fr" dir="auto">Mathématiques</span>
  · <span lang="fr" dir="auto">Technique mathématiques</span>
 </span>
-        <span class="units">Unités publiées: 0</span>
-      </p>
+        <span class="units">Unités publiées: <strong>0</strong></span>
+      </div>
       
+      </div>
     
+    </section>
   
-    <h3><span lang="fr" dir="auto">2e année secondaire (2AS)</span>
-</h3>
+    <section class="card level-card">
+      <h3 class="level-heading"><span class="level-badge"><svg class="level-star" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path fill="currentColor" d="M5 0 6.5 3.4 10 3.8 7.4 6.3 8 10 5 8.2 2 10 2.6 6.3 0 3.8 3.5 3.4Z"/></svg><span lang="fr" dir="auto">2e année secondaire (2AS)</span>
+</span></h3>
     
-      <p class="offering">
+      <div class="offering-group">
+      <div class="offering">
         <strong><span lang="fr" dir="auto">Génie des procédés</span>
 </strong>
         
         <span class="streams">Filières: <span lang="fr" dir="auto">Technique mathématiques</span>
 </span>
-        <span class="units">Unités publiées: 0</span>
-      </p>
+        <span class="units">Unités publiées: <strong>0</strong></span>
+      </div>
       
+      </div>
     
-      <p class="offering">
+      <div class="offering-group">
+      <div class="offering">
         <strong><span lang="fr" dir="auto">Physique</span>
 </strong>
         
@@ -172,25 +217,31 @@
  · <span lang="fr" dir="auto">Mathématiques</span>
  · <span lang="fr" dir="auto">Technique mathématiques</span>
 </span>
-        <span class="units">Unités publiées: 0</span>
-      </p>
+        <span class="units">Unités publiées: <strong>0</strong></span>
+      </div>
       
+      </div>
     
+    </section>
   
-    <h3><span lang="fr" dir="auto">3e année secondaire (3AS)</span>
-</h3>
+    <section class="card level-card">
+      <h3 class="level-heading"><span class="level-badge"><svg class="level-star" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path fill="currentColor" d="M5 0 6.5 3.4 10 3.8 7.4 6.3 8 10 5 8.2 2 10 2.6 6.3 0 3.8 3.5 3.4Z"/></svg><span lang="fr" dir="auto">3e année secondaire (3AS)</span>
+</span></h3>
     
-      <p class="offering">
+      <div class="offering-group">
+      <div class="offering">
         <strong><span lang="fr" dir="auto">Génie des procédés</span>
 </strong>
         
         <span class="streams">Filières: <span lang="fr" dir="auto">Technique mathématiques</span>
 </span>
-        <span class="units">Unités publiées: 0</span>
-      </p>
+        <span class="units">Unités publiées: <strong>0</strong></span>
+      </div>
       
+      </div>
     
-      <p class="offering">
+      <div class="offering-group">
+      <div class="offering">
         <strong><span lang="fr" dir="auto">Physique</span>
 </strong>
         
@@ -198,10 +249,12 @@
  · <span lang="fr" dir="auto">Mathématiques</span>
  · <span lang="fr" dir="auto">Technique mathématiques</span>
 </span>
-        <span class="units">Unités publiées: 0</span>
-      </p>
+        <span class="units">Unités publiées: <strong>0</strong></span>
+      </div>
       
+      </div>
     
+    </section>
   
 </section>
 

@@ -6,7 +6,7 @@
   <title>نقراو — الصفحة الرئيسية</title>
   <meta name="description" content="نقراو — منصة تعليمية للفيزياء والتكنولوجيا وهندسة الطرائق، متوسط وثانوي">
   <link rel="manifest" href="static/manifest.webmanifest">
-  <meta name="theme-color" content="#0f766e">
+  <meta name="theme-color" content="#276b00">
   <link rel="icon" href="static/icons/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="static/css/app.css">
 </head>
@@ -15,13 +15,19 @@
     <div class="preview-banner">نسخة معاينة — بيانات تجريبية فقط، لا حسابات حقيقية</div>
   
   <header class="topbar">
-    <a class="brand" href="index-ar.html">نقراو</a>
-    <nav class="primary-nav">
-      <a href="programme-ar.html">بنية البرنامج</a>
-      
-        <a href="login-ar.html">الدخول</a>
-      
-    </nav>
+    <svg class="orn" width="100%" height="100%" aria-hidden="true" preserveAspectRatio="none">
+      <defs>
+        <pattern id="nakraw-orn" width="44" height="44" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <path d="M22 3l5.5 13.5L41 22l-13.5 5.5L22 41l-5.5-13.5L3 22l13.5-5.5z" fill="none" stroke="#ffffff" stroke-width="1"/>
+          <circle cx="22" cy="22" r="1.8" fill="#ffffff"/>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#nakraw-orn)"/>
+    </svg>
+    <div class="band-inner">
+      <div class="brand-row">
+    <a class="brand" href="index-ar.html"><svg class="brand-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><circle class="mark-ring" cx="19" cy="19" r="18" stroke-width="2"/><circle cx="19" cy="19" r="12" fill="currentColor"/><path class="mark-glyph" d="M10 13h7v12h-7zm11 0h7v12h-7z"/><path d="M19 13v12" stroke="currentColor" stroke-width="2"/></svg>نقراو</a>
+
     <div class="language-control" role="group" aria-label="اللغة">
       
         
@@ -33,18 +39,29 @@
         
       
     </div>
+      </div>
+      <section class="hero band-intro long-context">
+        <div class="band-title">
+          <h1>نقراو</h1>
+          <div class="rule" aria-hidden="true"><i></i><span></span><i></i></div>
+        </div>
+        <p>منصة تعليمية جزائرية: التلميذ يتعلّم، والأستاذ يدير قسمه، على نواة واحدة.</p>
+      </section>
+    </div>
   </header>
+    <nav class="primary-nav">
+      <a href="programme-ar.html">بنية البرنامج</a>
+      
+        <a href="login-ar.html">الدخول</a>
+      
+    </nav>
   <main>
     
 
-<section class="hero">
-  <h1>نقراو</h1>
-  <p>منصة تعليمية جزائرية: التلميذ يتعلّم، والأستاذ يدير قسمه، على نواة واحدة.</p>
-</section>
 <section class="grid">
   <div class="card">
     <h2>المواد</h2>
-    <ul>
+    <ul class="home-list">
       
         <li><span lang="ar" dir="auto">الفيزياء والتكنولوجيا</span>
 <span class="fr" dir="ltr" lang="fr">Physique et technologie</span></li>
@@ -59,7 +76,7 @@
   </div>
   <div class="card">
     <h2>المستويات</h2>
-    <ul>
+    <ul class="home-list">
       <li><span lang="ar" dir="auto">الأولى متوسط</span>
  — <span lang="ar" dir="auto">المتوسط</span>
 </li><li><span lang="ar" dir="auto">الثانية متوسط</span>
@@ -79,7 +96,7 @@
   </div>
   <div class="card">
     <h2>المواد المفتوحة</h2>
-    <ul>
+    <ul class="home-list">
       <li><span lang="ar" dir="auto">الفيزياء والتكنولوجيا</span>
  — <span lang="ar" dir="auto">الأولى متوسط</span>
 </li><li><span lang="ar" dir="auto">الفيزياء والتكنولوجيا</span>

@@ -6,7 +6,7 @@
   <title>Les états de la matière — Nakraw</title>
   <meta name="description" content="Nakraw — plateforme éducative de physique, technologie et génie des procédés, collège et lycée">
   <link rel="manifest" href="static/manifest.webmanifest">
-  <meta name="theme-color" content="#0f766e">
+  <meta name="theme-color" content="#276b00">
   <link rel="icon" href="static/icons/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="static/css/app.css">
 </head>
@@ -15,13 +15,19 @@
     <div class="preview-banner">Aperçu — données fictives uniquement, aucun compte réel</div>
   
   <header class="topbar">
-    <a class="brand" href="index-fr.html">Nakraw</a>
-    <nav class="primary-nav">
-      <a href="programme-fr.html">Programme</a>
-      
-        <a href="login-fr.html">Connexion</a>
-      
-    </nav>
+    <svg class="orn" width="100%" height="100%" aria-hidden="true" preserveAspectRatio="none">
+      <defs>
+        <pattern id="nakraw-orn" width="44" height="44" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <path d="M22 3l5.5 13.5L41 22l-13.5 5.5L22 41l-5.5-13.5L3 22l13.5-5.5z" fill="none" stroke="#ffffff" stroke-width="1"/>
+          <circle cx="22" cy="22" r="1.8" fill="#ffffff"/>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#nakraw-orn)"/>
+    </svg>
+    <div class="band-inner">
+      <div class="brand-row">
+    <a class="brand" href="index-fr.html"><svg class="brand-mark" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><circle class="mark-ring" cx="19" cy="19" r="18" stroke-width="2"/><circle cx="19" cy="19" r="12" fill="currentColor"/><path class="mark-glyph" d="M10 13h7v12h-7zm11 0h7v12h-7z"/><path d="M19 13v12" stroke="currentColor" stroke-width="2"/></svg>Nakraw</a>
+
     <div class="language-control" role="group" aria-label="Langue">
       
         
@@ -33,17 +39,28 @@
         
       
     </div>
+      </div>
+      <section class="hero band-intro ">
+        <div class="band-title">
+          <h1><span lang="fr" dir="auto">Les états de la matière</span>
+</h1>
+          <div class="rule" aria-hidden="true"><i></i><span></span><i></i></div>
+        </div>
+        <p class="lesson-unit"><span lang="fr" dir="auto">La matière et ses transformations</span>
+</p>
+      </section>
+    </div>
   </header>
+    <nav class="primary-nav">
+      <a href="programme-fr.html">Programme</a>
+      
+        <a href="login-fr.html">Connexion</a>
+      
+    </nav>
   <main>
     
 <article class="lesson-reader">
-  <header class="lesson-heading">
-    <a class="lesson-back" href="programme-fr.html">‹ Programme</a>
-    <p class="lesson-unit"><span lang="fr" dir="auto">La matière et ses transformations</span>
-</p>
-    <h1><span lang="fr" dir="auto">Les états de la matière</span>
-</h1>
-  </header>
+  <div class="lesson-heading"><a class="lesson-back" href="programme-fr.html"><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 6-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg> Programme</a></div>
 
   
     <section class="card lesson-gate">
